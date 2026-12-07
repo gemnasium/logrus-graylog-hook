@@ -337,6 +337,8 @@ func (w *LowLevelProtocolWriter) WriteMessage(m *Message) (err error) {
 	if err != nil {
 		return
 	}
+	w.zwCompressionType = w.CompressionType
+	w.zwCompressionLevel = w.CompressionLevel
 
 	w.zw.Reset(&zBuf)
 
